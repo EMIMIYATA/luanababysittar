@@ -1,0 +1,16 @@
+{
+  "name": "Luluna Sitter（ルルナシッター）",
+  "short_name": "Luluna Sitter",
+  "description": "やさしく寄り添う新人ベビーシッター検索・予約",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FCF9FB",
+  "theme_color": "#D4E4F4",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
