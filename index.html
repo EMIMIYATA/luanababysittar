@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#D4E4F4">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Luluna Sitter">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Luluna Sitter（ルルナシッター）| やさしく寄り添う新人ベビーシッター検索・予約</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: M PLUS Rounded 1c, Zen Maru Gothic, Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            babyBlue: '#A7CBEB',
+            babyBlueDeep: '#84B5E0',
+            babyBlueSoft: '#EBF4FC',
+            babyPink: '#F4B8C4',
+            babyPinkDeep: '#E89CAB',
+            babyPinkSoft: '#FDF0F3',
+            creamCloud: '#FDF1B8',
+            creamYellowSoft: '#FFFBEB',
+            taupeGray: '#A89F9E',
+            warmText: '#6D6363',
+            warmSub: '#8E8383',
+            borderDreamy: '#EADCE4',
+            borderSky: '#D8E6F2',
+          },
+          fontFamily: {
+            maru: ['"Zen Maru Gothic"', '"M PLUS Rounded 1c"', 'sans-serif'],
+            rounded: ['"M PLUS Rounded 1c"', 'sans-serif'],
+            logoEn: ['"Fredoka"', '"Zen Maru Gothic"', 'sans-serif'],
+          },
+          boxShadow: {
+            'dreamy': '0 10px 30px -6px rgba(167, 203, 235, 0.25), 0 6px 18px -4px rgba(244, 184, 196, 0.22)',
+            'card': '0 8px 24px -4px rgba(168, 159, 158, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FCF9FB;
+      color: #6D6363;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    /* リファレンス画像の水色〜ラベンダーミスト〜ベビーピンクのグラデーション */
+    .sky-pink-gradient {
+      background: linear-gradient(175deg, #D4E4F4 0%, #E6E2F0 52%, #F6DFE5 100%);
+    }
+
+    .sky-pink-cta {
+      background: linear-gradient(135deg, #98C2E8 0%, #F0B2C0 100%);
+    }
+    .sky-pink-cta:hover {
+      background: linear-gradient(135deg, #86B6E2 0%, #E9A0B1 100%);
+    }
+
+    /* 白いステッカー風縁取り文字（画像の "Baby Growth Record" スタイル再現） */
+    .sticker-text {
+      paint-order: stroke fill;
+      -webkit-text-stroke: 6px #FFFFFF;
+      text-shadow:
+        0 3px 0 #FFFFFF,
+        0 -2px 0 #FFFFFF,
+        3px 0 0 #FFFFFF,
+        -3px 0 0 #FFFFFF,
+        0 5px 12px rgba(142, 131, 131, 0.18);
+    }
+
+    .sticker-text-sm {
+      paint-order: stroke fill;
+      -webkit-text-stroke: 4px #FFFFFF;
+      text-shadow:
+        0 2px 0 #FFFFFF,
+        0 -1px 0 #FFFFFF,
+        2px 0 0 #FFFFFF,
+        -2px 0 0 #FFFFFF,
+        0 3px 8px rgba(142, 131, 131, 0.15);
+    }
+
+    /* キラキラ星屑のゆったり点滅アニメーション */
+    @keyframes twinkleSlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .twinkle-1 { animation: twinkleSlow 3.4s ease-in-out infinite; }
+    .twinkle-2 { animation: twinkleSlow 4.2s ease-in-out 1.1s infinite; }
+    .twinkle-3 { animation: twinkleSlow 3.8s ease-in-out 2.0s infinite; }
+
+    /* モーダルアニメーション */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.26s ease-out forwards;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FDF0F3; }
+    ::-webkit-scrollbar-thumb { background: #D4E4F4; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-babyPinkSoft selection:text-warmText">
+
+  <!-- ==================== 1. ヘッダー ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-borderDreamy">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      
+      <!-- ステッカー風パステルロゴ -->
+      <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group">
+        <!-- クリーム雲＆ミニハートアイコン -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-babyBlueSoft to-babyPinkSoft border border-borderDreamy flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 40 34" class="w-7 h-6">
+            <path d="M11 26h18a6 6 0 0 0 1-11.9A7.5 7.5 0 0 0 15.6 11 5.5 5.5 0 0 0 11 26Z" fill="#FDF1B8" stroke="#8E8383" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M20 21.5c-2.6-2-4.2-3.4-4.2-5 0-1.2 1-2.2 2.2-2.2.8 0 1.5.4 2 1 .5-.6 1.2-1 2-1 1.2 0 2.2 1 2.2 2.2 0 1.6-1.6 3-4.2 5Z" fill="#F4B8C4"/>
+          </svg>
+        </div>
+        <div>
+          <!-- 1文字ずつパステルピンク・水色・トープグレーを配色した白縁取りロゴ -->
+          <div class="font-logoEn font-bold text-lg sm:text-2xl tracking-tight leading-none sticker-text-sm select-none">
+            <span class="text-[#F4B8C4]">L</span><span class="text-[#A7CBEB]">u</span><span class="text-[#A89F9E]">l</span><span class="text-[#F4B8C4]">u</span><span class="text-[#A7CBEB]">n</span><span class="text-[#A89F9E]">a</span>
+            <span class="ml-1 text-[#A7CBEB]">S</span><span class="text-[#F4B8C4]">i</span><span class="text-[#A89F9E]">t</span><span class="text-[#F4B8C4]">t</span><span class="text-[#A7CBEB]">e</span><span class="text-[#A89F9E]">r</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-maru font-bold text-warmSub mt-0.5 tracking-wider">ルルナシッター｜新人ベビーシッター予約</p>
+        </div>
+      </a>
+
+      <!-- ナビゲーションタブ（PC） -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-maru font-bold text-warmSub">
+        <a href="#sitter-catalog" class="text-warmText border-b-2 border-babyPink pb-1">
+          新人シッターを探す
+        </a>
+        <button onclick="openModal('guide-modal')" class="hover:text-warmText transition-colors">
+          はじめての方へ・安心サポート
+        </button>
+        <button onclick="openSitterPage()" class="hover:text-warmText transition-colors">シッター用ページ</button>
+        <button onclick="openModal('mypage-modal')" class="hover:text-warmText transition-colors flex items-center gap-1.5">
+          <span>マイページ・予約履歴</span>
+          <span id="nav-booking-count" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-babyPink text-white">1</span>
+        </button>
+      </nav>
+
+      <!-- 右側アクション -->
+      <div class="flex items-center gap-2">
+        <!-- お気に入り数 -->
+        <button onclick="toggleSpecialTag('お気に入り')" id="header-fav-btn" class="flex items-center gap-1 px-3 py-2 rounded-full bg-babyPinkSoft hover:bg-babyPink/30 text-warmText text-xs font-bold border border-babyPink/50 transition-all" title="お気に入り">
+          <span class="text-babyPinkDeep text-sm">♥</span>
+          <span id="header-fav-count">1</span>
+        </button>
+
+        <!-- スマホ用マイページ -->
+        <button onclick="openModal('mypage-modal')" class="md:hidden flex items-center gap-1 px-3 py-2 rounded-full bg-babyBlueSoft text-warmText text-xs font-bold border border-babyBlue/50">
+          <span>予約</span>
+          <span id="sp-booking-count" class="px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-babyPink text-white">1</span>
+        </button>
+
+        <!-- 会員登録 / ログイン -->
+        <button id="header-auth-btn" onclick="openAuthModal('parent')" class="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full sky-pink-cta text-white text-xs sm:text-sm font-maru font-bold shadow-2xs transition-all">
+          <span id="header-auth-label">会員登録 / ログイン</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ヒーローバナー（水色〜ピンクグラデーション＆イラスト再現） ==================== -->
+  <section class="sky-pink-gradient relative overflow-hidden border-b border-borderDreamy py-10 sm:py-14 px-4 sm:px-6">
+    
+    <!-- 左上のキラキラ星屑デコレーション（リファレンス画像再現） -->
+    <svg class="pointer-events-none absolute top-3 left-2 sm:left-8 w-36 sm:w-56 h-36 sm:h-48" viewBox="0 0 220 180" fill="none">
+      <path class="twinkle-1" d="M28 16L31 24L39 27L31 30L28 38L25 30L17 27L25 24Z" fill="#FFF7C2"/>
+      <path class="twinkle-2" d="M74 10L76 16L82 18L76 20L74 26L72 20L66 18L72 16Z" fill="#FFFFFF"/>
+      <path class="twinkle-3" d="M126 24L128.5 31L135.5 33.5L128.5 36L126 43L123.5 36L116.5 33.5L123.5 31Z" fill="#FFF7C2"/>
+      <path class="twinkle-2" d="M44 66L46.5 73L53.5 75.5L46.5 78L44 85L41.5 78L34.5 75.5L41.5 73Z" fill="#FFFFFF"/>
+      <path class="twinkle-1" d="M96 58L97.5 62L101.5 63.5L97.5 65L96 69L94.5 65L90.5 63.5L94.5 62Z" fill="#FFFFFF"/>
+      <path class="twinkle-3" d="M18 112L20 118L26 120L20 122L18 128L16 122L10 120L16 118Z" fill="#FFF7C2"/>
+      <path class="twinkle-1" d="M70 116L72.5 123L79.5 125.5L72.5 128L70 135L67.5 128L60.5 125.5L67.5 123Z" fill="#FFFFFF"/>
+      <circle cx="152" cy="52" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+      <circle cx="54" cy="40" r="2" fill="#FFF7C2" opacity="0.9"/>
+    </svg>
+
+    <!-- 右下のキラキラ星屑デコレーション（リファレンス画像再現） -->
+    <svg class="pointer-events-none absolute bottom-2 right-2 sm:right-8 w-36 sm:w-56 h-36 sm:h-48" viewBox="0 0 220 180" fill="none">
+      <path class="twinkle-2" d="M184 142L187 150L195 153L187 156L184 164L181 156L173 153L181 150Z" fill="#FFFFFF"/>
+      <path class="twinkle-1" d="M138 148L140.5 155L147.5 157.5L140.5 160L138 167L135.5 160L128.5 157.5L135.5 155Z" fill="#FFF7C2"/>
+      <path class="twinkle-3" d="M196 92L198 98L204 100L198 102L196 108L194 102L188 100L194 98Z" fill="#FFF7C2"/>
+      <path class="twinkle-1" d="M156 104L158 110L164 112L158 114L156 120L154 114L148 112L154 110Z" fill="#FFFFFF"/>
+      <path class="twinkle-2" d="M108 130L109.5 134L113.5 135.5L109.5 137L108 141L106.5 137L102.5 135.5L106.5 134Z" fill="#FFFFFF"/>
+      <circle cx="174" cy="72" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+      <circle cx="122" cy="116" r="2" fill="#FFF7C2" opacity="0.9"/>
+    </svg>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+      <!-- 中央メインエリア：左に雲の上の赤ちゃんイラスト、中央にロゴタイトル、右にママ・シッターイラスト -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 mb-8">
+        
+        <!-- 左イラスト：クリーム色の雲の上の赤ちゃん（リファレンス画像オマージュSVG） -->
+        <div class="w-32 sm:w-36 md:w-40 shrink-0 flex justify-center">
+          <svg viewBox="0 0 160 155" class="w-full h-auto drop-shadow-2xs" fill="none">
+            <!-- もくもくクリームイエローの雲 -->
+            <path d="M34 134C22 134 15 125 18 114C15 104 23 93 34 94C38 82 54 78 65 86C74 76 93 78 99 90C110 87 123 95 122 107C133 108 140 119 135 129C131 135 122 136 114 135C95 137 54 136 34 134Z" fill="#FDF1B8" stroke="#7C7270" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 赤ちゃんの水色ロンパース体 -->
+            <path d="M56 76C50 82 48 92 52 98C60 102 88 102 96 98C100 92 98 82 92 76" fill="#B5D4F1" stroke="#7C7270" stroke-width="2" stroke-linecap="round"/>
+            <!-- 雲をつかむ小さな手 -->
+            <circle cx="62" cy="87" r="6.5" fill="#FFFDFB" stroke="#7C7270" stroke-width="1.8"/>
+            <circle cx="84" cy="87" r="6.5" fill="#FFFDFB" stroke="#7C7270" stroke-width="1.8"/>
+            <!-- 赤ちゃんの丸いお顔 -->
+            <path d="M51 54C47 54 45 58 47 62C48 64 50 64 51 64C53 73 62 79 74 79C86 79 95 73 97 64C98 64 100 64 101 62C103 58 101 54 97 54C96 41 86 33 74 33C62 33 52 41 51 54Z" fill="#FFFDFB" stroke="#7C7270" stroke-width="2" stroke-linejoin="round"/>
+            <!-- くるんとしたピーチブラウンの前髪 -->
+            <path d="M67 34C65 40 69 45 74 44C77 48 83 46 83 41C83 37 79 34 74 34" fill="#EBB6AC" stroke="#7C7270" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- つぶらな瞳・ほっぺ・お口 -->
+            <circle cx="64" cy="58" r="2.2" fill="#7C7270"/>
+            <circle cx="84" cy="58" r="2.2" fill="#7C7270"/>
+            <ellipse cx="58" cy="63" rx="3.5" ry="2" fill="#F6C3CE"/>
+            <ellipse cx="90" cy="63" rx="3.5" ry="2" fill="#F6C3CE"/>
+            <path d="M71 64C72.5 66 75.5 66 77 64" stroke="#7C7270" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- 中央：ステッカー風ロゴ＆見出し -->
+        <div class="text-center flex-1 max-w-xl">
+          <!-- ステッカー縁取り英字タイトル -->
+          <div class="font-logoEn font-bold text-3xl sm:text-4xl md:text-5xl tracking-wide sticker-text mb-3 select-none">
+            <span class="text-[#F4B8C4]">N</span><span class="text-[#A7CBEB]">e</span><span class="text-[#A89F9E]">w</span><span class="text-[#F4B8C4]">c</span><span class="text-[#A7CBEB]">o</span><span class="text-[#A89F9E]">m</span><span class="text-[#F4B8C4]">e</span><span class="text-[#A7CBEB]">r</span>
+            <span class="ml-1.5 text-[#F4B8C4]">S</span><span class="text-[#A7CBEB]">i</span><span class="text-[#A89F9E]">t</span><span class="text-[#F4B8C4]">t</span><span class="text-[#A7CBEB]">e</span><span class="text-[#A89F9E]">r</span><span class="text-[#F4B8C4]">s</span>
+          </div>
+
+          <h1 class="font-maru font-extrabold text-xl sm:text-2xl md:text-3xl text-warmText tracking-wide mb-3">
+            デビューしたばかりの新人シッター特集
+          </h1>
+
+          <p class="text-xs sm:text-sm text-warmText/90 leading-relaxed bg-white/75 backdrop-blur-xs rounded-2xl px-4 py-3 border border-white shadow-2xs">
+            保育士・幼稚園教諭・看護師などの専門資格や温かい子育て経験を持ち、丁寧な面談と安全研修を修了したシッターが新しくデビューしました。今なら<strong class="text-babyPinkDeep font-bold">初回20%OFF</strong>でお試しいただけます。
+          </p>
+        </div>
+
+        <!-- 右イラスト：やさしいママ・シッター（リファレンス画像オマージュSVG） -->
+        <div class="w-32 sm:w-36 md:w-40 shrink-0 flex justify-center">
+          <svg viewBox="0 0 160 175" class="w-full h-auto drop-shadow-2xs" fill="none">
+            <!-- 後ろ髪（ピーチブラウン） -->
+            <path d="M46 66C42 40 60 22 82 22C104 22 120 40 116 68C118 82 110 92 98 92L60 92C48 92 43 80 46 66Z" fill="#EBB6AC" stroke="#7C7270" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 水色のトップス袖 -->
+            <path d="M56 88C46 95 43 114 48 128C52 132 58 130 60 124L64 102" fill="#B5D4F1" stroke="#7C7270" stroke-width="2" stroke-linecap="round"/>
+            <path d="M104 88C114 95 117 114 112 128C108 132 102 130 100 124L96 102" fill="#B5D4F1" stroke="#7C7270" stroke-width="2" stroke-linecap="round"/>
+            <!-- クリームイエローのエプロンワンピース -->
+            <path d="M62 86L98 86L108 156C90 162 70 162 52 156L62 86Z" fill="#FDF1B8" stroke="#7C7270" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 水色のインナー胸元 -->
+            <path d="M67 86C72 95 88 95 93 86" fill="#B5D4F1" stroke="#7C7270" stroke-width="2" stroke-linecap="round"/>
+            <!-- やさしく添えた両手 -->
+            <ellipse cx="66" cy="127" rx="6.5" ry="5" fill="#FFFDFB" stroke="#7C7270" stroke-width="1.8"/>
+            <ellipse cx="94" cy="127" rx="6.5" ry="5" fill="#FFFDFB" stroke="#7C7270" stroke-width="1.8"/>
+            <!-- お顔 -->
+            <path d="M57 56C57 72 67 83 80 83C93 83 103 72 103 56C103 42 93 34 80 34C67 34 57 42 57 56Z" fill="#FFFDFB" stroke="#7C7270" stroke-width="2"/>
+            <!-- ふんわり前髪 -->
+            <path d="M56 56C62 54 68 49 72 44C77 50 89 54 104 55C102 38 92 30 80 30C66 30 57 40 56 56Z" fill="#EBB6AC" stroke="#7C7270" stroke-width="2" stroke-linejoin="round"/>
+            <!-- にっこり閉じた目・ほっぺ・微笑み -->
+            <path d="M66 59C68 61.5 72 61.5 74 59" stroke="#7C7270" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M86 59C88 61.5 92 61.5 94 59" stroke="#7C7270" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="64" cy="65" rx="4" ry="2.2" fill="#F6C3CE"/>
+            <ellipse cx="96" cy="65" rx="4" ry="2.2" fill="#F6C3CE"/>
+            <path d="M77 69C79 71 81 71 83 69" stroke="#7C7270" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3つの安心サポートバッジ -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-borderSky shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-babyBlueSoft text-babyBlueDeep flex items-center justify-center shrink-0 font-bold text-base">
+            ✓
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-maru font-bold text-warmText">全員面談・本人確認済み</p>
+            <p class="text-[11px] text-warmSub mt-0.5">公的書類と対面審査を100%実施</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-borderDreamy shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-babyPinkSoft text-babyPinkDeep flex items-center justify-center shrink-0 font-bold text-base">
+            ♥
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-maru font-bold text-warmText">保育・安全研修修了</p>
+            <p class="text-[11px] text-warmSub mt-0.5">救命講習・実技マナーをクリア</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-3.5 border border-[#EFE2B8] shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-creamYellowSoft text-[#C9A84E] flex items-center justify-center shrink-0 font-bold text-base">
+            ★
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-maru font-bold text-warmText">損害賠償保険完備</p>
+            <p class="text-[11px] text-warmSub mt-0.5">万が一の事故や物損にも手厚く対応</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. リアルタイム検索＆絞り込みバー ==================== -->
+  <main id="sitter-catalog" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    
+    <section class="bg-white rounded-[26px] p-5 sm:p-7 border border-borderDreamy shadow-card mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-babyBlueSoft to-babyPinkSoft text-warmText flex items-center justify-center text-sm border border-borderDreamy">🔍</span>
+          <h2 class="font-maru font-bold text-base sm:text-lg text-warmText">ご希望の条件でシッターを探す</h2>
+        </div>
+        <button onclick="resetAllFilters()" class="text-xs text-warmSub hover:text-warmText underline underline-offset-4 transition-colors">
+          条件をリセット
+        </button>
+      </div>
+
+      <!-- キーワード検索＋4つのドロップダウン -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <!-- キーワード -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <label for="filter-keyword" class="block text-xs font-bold text-warmSub mb-1.5">キーワード</label>
+          <input type="text" id="filter-keyword" oninput="applyFilters()" placeholder="名前・遊び・駅名など" class="w-full bg-babyBlueSoft/40 border border-borderSky rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-warmText placeholder:text-taupeGray focus:outline-none focus:border-babyBlue transition-colors">
+        </div>
+
+        <!-- エリア -->
+        <div>
+          <label for="filter-area" class="block text-xs font-bold text-warmSub mb-1.5">対応エリア</label>
+          <div class="relative">
+            <select id="filter-area" onchange="applyFilters()" class="w-full appearance-none bg-babyBlueSoft/40 border border-borderSky rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyBlue transition-colors">
+              <option value="all">すべて（東京都23区）</option>
+              <option value="江戸川区・葛西エリア">江戸川区・葛西エリア</option>
+              <option value="世田谷・目黒エリア">世田谷・目黒エリア</option>
+              <option value="港区・中央区エリア">港区・中央区エリア</option>
+              <option value="オンライン事前面談">オンライン事前面談</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-taupeGray text-[10px]">▼</span>
+          </div>
+        </div>
+
+        <!-- 保有資格 -->
+        <div>
+          <label for="filter-qual" class="block text-xs font-bold text-warmSub mb-1.5">保有資格・経験</label>
+          <div class="relative">
+            <select id="filter-qual" onchange="applyFilters()" class="w-full appearance-none bg-babyPinkSoft/40 border border-borderDreamy rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyPink transition-colors">
+              <option value="all">すべての資格・経験</option>
+              <option value="保育士">保育士</option>
+              <option value="幼稚園教諭">幼稚園教諭</option>
+              <option value="看護師">看護師</option>
+              <option value="子育て経験あり">子育て経験あり</option>
+              <option value="研修修了">研修修了</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-taupeGray text-[10px]">▼</span>
+          </div>
+        </div>
+
+        <!-- 対象年齢 -->
+        <div>
+          <label for="filter-age" class="block text-xs font-bold text-warmSub mb-1.5">対象年齢</label>
+          <div class="relative">
+            <select id="filter-age" onchange="applyFilters()" class="w-full appearance-none bg-babyPinkSoft/40 border border-borderDreamy rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyPink transition-colors">
+              <option value="all">すべての年齢</option>
+              <option value="0歳〜乳児">0歳〜乳児</option>
+              <option value="1〜2歳">1〜2歳</option>
+              <option value="3〜6歳幼児">3〜6歳幼児</option>
+              <option value="小学生">小学生</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-taupeGray text-[10px]">▼</span>
+          </div>
+        </div>
+
+        <!-- 並び替え -->
+        <div>
+          <label for="sort-select" class="block text-xs font-bold text-warmSub mb-1.5">並び替え</label>
+          <div class="relative">
+            <select id="sort-select" onchange="applyFilters()" class="w-full appearance-none bg-creamYellowSoft/70 border border-[#EFE2B8] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-warmText focus:outline-none focus:border-creamCloud transition-colors">
+              <option value="newest">新着デビュー順</option>
+              <option value="price">料金が安い順</option>
+              <option value="recommend">評価・おすすめ順</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-taupeGray text-[10px]">▼</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- こだわりタグピル -->
+      <div class="mt-4 pt-4 border-t border-borderDreamy/70 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-warmSub mr-1">こだわり条件：</span>
+
+        <button type="button" onclick="toggleSpecialTag('初回20%OFF')" id="pill-初回20%OFF" class="special-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-babyPink/60 bg-babyPinkSoft text-warmText hover:bg-babyPink/30 transition-all">
+          🎀 初回20%OFF
+        </button>
+
+        <button type="button" onclick="toggleSpecialTag('送迎対応')" id="pill-送迎対応" class="special-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-babyBlue/60 bg-babyBlueSoft text-warmText hover:bg-babyBlue/30 transition-all">
+          ☁️ 送迎対応
+        </button>
+
+        <button type="button" onclick="toggleSpecialTag('病児・病後児対応')" id="pill-病児・病後児対応" class="special-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#EFE2B8] bg-creamYellowSoft text-warmText hover:bg-creamCloud/60 transition-all">
+          🌼 病児・病後児対応
+        </button>
+
+        <button type="button" onclick="toggleSpecialTag('お気に入り')" id="pill-お気に入り" class="special-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-babyPink bg-white text-warmText hover:bg-babyPinkSoft transition-all ml-auto">
+          ♥ お気に入り
+        </button>
+      </div>
+    </section>
+
+    <!-- 件数表示 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6 px-1">
+      <p class="text-sm font-maru font-bold text-warmText">
+        ご紹介中の新人シッター：<span id="sitter-count" class="font-logoEn text-2xl text-babyBlueDeep mx-1">6</span>名
+      </p>
+      <p class="text-xs text-warmSub">
+        ※ 初回20%OFF対象シッターは、基本保育料から自動割引されます
+      </p>
+    </div>
+
+    <!-- ==================== 4. 新人シッター一覧グリッド ==================== -->
+    <div id="sitter-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- JSで6名のシッターカードをレンダリング -->
+    </div>
+
+    <!-- 0件時表示 -->
+    <div id="empty-result" class="hidden bg-white rounded-[26px] p-12 text-center border border-borderDreamy shadow-card">
+      <div class="w-16 h-16 rounded-full bg-gradient-to-br from-babyBlueSoft to-babyPinkSoft text-babyPinkDeep flex items-center justify-center mx-auto mb-4 text-2xl">
+        ☁️
+      </div>
+      <h3 class="font-maru font-bold text-lg text-warmText mb-2">条件に合うシッターが見つかりませんでした</h3>
+      <p class="text-xs sm:text-sm text-warmSub mb-6">キーワードや絞り込み条件を変更して再度お試しください。</p>
+      <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full sky-pink-cta text-white text-xs sm:text-sm font-maru font-bold shadow-2xs">
+        すべての新人シッターを表示する
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== フッター ==================== -->
+  <footer class="sky-pink-gradient border-t border-borderDreamy mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-9">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-white/70">
+        <div class="flex items-center gap-2">
+          <span class="font-logoEn font-bold text-xl sticker-text-sm">
+            <span class="text-[#F4B8C4]">L</span><span class="text-[#A7CBEB]">u</span><span class="text-[#A89F9E]">l</span><span class="text-[#F4B8C4]">u</span><span class="text-[#A7CBEB]">n</span><span class="text-[#A89F9E]">a</span>
+            <span class="ml-1 text-[#A7CBEB]">S</span><span class="text-[#F4B8C4]">i</span><span class="text-[#A89F9E]">t</span><span class="text-[#F4B8C4]">t</span><span class="text-[#A7CBEB]">e</span><span class="text-[#A89F9E]">r</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 text-xs font-maru font-bold text-warmText">
+          <a href="#sitter-catalog" class="hover:opacity-75">新人シッターを探す</a>
+          <button onclick="openModal('guide-modal')" class="hover:opacity-75">はじめての方へ・安心サポート</button>
+          <button onclick="openAuthModal('sitter')" class="hover:opacity-75">シッター登録はこちら</button>
+          <button onclick="openSitterPage()" class="hover:opacity-75">シッター用ページ（デモ）</button>
+          <button onclick="openModal('mypage-modal')" class="hover:opacity-75">マイページ・予約履歴</button>
+        </div>
+      </div>
+      <p class="pt-4 text-[11px] text-warmSub text-center">
+        © 2026 Luluna Sitter（ルルナシッター）. Gentle &amp; Trustworthy Childcare Matching.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. シッター詳細＆予約モーダル ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-warmText/40 backdrop-blur-xs p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-[#FCF9FB] w-full max-w-4xl rounded-[28px] shadow-2xl border border-borderDreamy overflow-hidden animate-pop-in my-4">
+        <div class="bg-white px-5 sm:px-7 py-4 border-b border-borderDreamy flex items-center justify-between sticky top-0 z-10">
+          <div class="flex items-center gap-2">
+            <span class="text-babyPinkDeep text-base">♥</span>
+            <h3 id="detail-modal-header" class="font-maru font-bold text-base sm:text-lg text-warmText">シッター詳細・予約リクエスト</h3>
+          </div>
+          <button onclick="closeModal('detail-modal')" class="w-9 h-9 rounded-full bg-babyBlueSoft hover:bg-babyPinkSoft flex items-center justify-center text-warmText font-bold transition-colors" aria-label="閉じる">
+            ✕
+          </button>
+        </div>
+        <div id="detail-modal-content" class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 会員登録 / ログインモーダル ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-warmText/40 backdrop-blur-xs p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-[28px] shadow-2xl border border-borderDreamy overflow-hidden animate-pop-in">
+        <div class="sky-pink-gradient px-6 pt-6 pb-5 text-center relative border-b border-borderDreamy">
+          <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/85 hover:bg-white flex items-center justify-center text-warmText font-bold text-xs">✕</button>
+          <span class="font-logoEn font-bold text-lg sticker-text-sm block">
+            <span class="text-[#F4B8C4]">W</span><span class="text-[#A7CBEB]">e</span><span class="text-[#A89F9E]">l</span><span class="text-[#F4B8C4]">c</span><span class="text-[#A7CBEB]">o</span><span class="text-[#A89F9E]">m</span><span class="text-[#F4B8C4]">e</span>
+          </span>
+          <h3 class="font-maru font-bold text-xl text-warmText mt-1">会員登録 / ログイン</h3>
+        </div>
+
+        <!-- 保護者アカウント / シッター登録 切り替え -->
+        <div class="px-6 pt-5">
+          <div class="grid grid-cols-2 p-1 rounded-2xl bg-babyBlueSoft/60 border border-borderSky">
+            <button type="button" id="role-btn-parent" onclick="switchAuthRole('parent')" class="py-2 rounded-xl text-xs sm:text-sm font-maru font-bold bg-white text-warmText shadow-2xs transition-all">
+              保護者アカウント
+            </button>
+            <button type="button" id="role-btn-sitter" onclick="switchAuthRole('sitter')" class="py-2 rounded-xl text-xs sm:text-sm font-maru font-bold text-warmSub hover:text-warmText transition-all">
+              シッター登録
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="submitAuthForm(event)" class="p-6 space-y-4">
+          <p id="auth-role-note" class="text-xs text-warmText bg-babyPinkSoft/60 border border-borderDreamy p-3 rounded-2xl leading-relaxed">
+            保護者アカウントを作成すると、デビュー記念の<strong class="text-babyPinkDeep font-bold">初回20%OFF特典</strong>や予約リクエスト・マイページ管理がご利用いただけます。
+          </p>
+
+          <div>
+            <label class="block text-xs font-bold text-warmText mb-1">お名前</label>
+            <input type="text" id="auth-input-name" required value="星野 葵" class="w-full px-4 py-2.5 rounded-2xl bg-babyBlueSoft/30 border border-borderSky text-sm text-warmText focus:outline-none focus:border-babyBlue">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-warmText mb-1">メールアドレス</label>
+            <input type="email" id="auth-input-email" required value="aoi.hoshino@example.com" class="w-full px-4 py-2.5 rounded-2xl bg-babyBlueSoft/30 border border-borderSky text-sm text-warmText focus:outline-none focus:border-babyBlue">
+          </div>
+
+          <div id="auth-fields-parent" class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-warmText mb-1">お住まいエリア</label>
+              <select class="w-full px-3 py-2.5 rounded-2xl bg-babyBlueSoft/30 border border-borderSky text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyBlue">
+                <option value="江戸川区・葛西エリア">江戸川区・葛西エリア</option>
+                <option value="世田谷・目黒エリア">世田谷・目黒エリア</option>
+                <option value="港区・中央区エリア">港区・中央区エリア</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-warmText mb-1">お子さまの年齢</label>
+              <select class="w-full px-3 py-2.5 rounded-2xl bg-babyBlueSoft/30 border border-borderSky text-xs sm:text-sm text-warmText focus:outline-none focus:border-babyBlue">
+                <option value="0歳（7ヶ月）">0歳（7ヶ月）</option>
+                <option value="1歳半">1歳半</option>
+                <option value="3歳">3歳</option>
+                <option value="小学生">小学生</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="auth-fields-sitter" class="hidden">
+            <label class="block text-xs font-bold text-warmText mb-1">保有資格・保育経験</label>
+            <select class="w-full px-3.5 py-2.5 rounded-2xl bg-babyPinkSoft/40 border border-borderDreamy text-sm text-warmText focus:outline-none focus:border-babyPink">
+              <option value="保育士">保育士資格</option>
+              <option value="幼稚園教諭">幼稚園教諭免許</option>
+              <option value="看護師">看護師資格</option>
+              <option value="子育て経験あり">子育て経験あり・研修希望</option>
+            </select>
+          </div>
+
+          <button type="submit" id="auth-submit-label" class="w-full py-3 rounded-full sky-pink-cta text-white font-maru font-bold text-sm shadow-2xs transition-all">
+            保護者としてログイン / 登録する
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. マイページ・予約履歴モーダル ==================== -->
+  <div id="mypage-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-warmText/40 backdrop-blur-xs p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-[#FCF9FB] w-full max-w-2xl rounded-[28px] shadow-2xl border border-borderDreamy overflow-hidden animate-pop-in">
+        <div class="bg-white px-6 py-4 border-b border-borderDreamy flex items-center justify-between">
+          <div>
+            <h3 class="font-maru font-bold text-lg text-warmText">マイページ・予約履歴</h3>
+            <p id="mypage-account-info" class="text-xs text-warmSub">ゲスト様（送信済みの予約リクエストを確認・キャンセルできます）</p>
+          </div>
+          <button onclick="closeModal('mypage-modal')" class="w-9 h-9 rounded-full bg-babyBlueSoft hover:bg-babyPinkSoft flex items-center justify-center text-warmText font-bold">✕</button>
+        </div>
+
+        <div class="p-6 max-h-[75vh] overflow-y-auto">
+          <div id="mypage-bookings-container" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. はじめての方へ・安心サポートモーダル ==================== -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-warmText/40 backdrop-blur-xs p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-xl rounded-[28px] shadow-2xl border border-borderDreamy overflow-hidden animate-pop-in p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <span class="font-logoEn font-bold text-base sticker-text-sm block">
+              <span class="text-[#A7CBEB]">G</span><span class="text-[#F4B8C4]">u</span><span class="text-[#A89F9E]">i</span><span class="text-[#A7CBEB]">d</span><span class="text-[#F4B8C4]">e</span>
+            </span>
+            <h3 class="font-maru font-bold text-xl text-warmText">はじめての方へ・安心サポート</h3>
+          </div>
+          <button onclick="closeModal('guide-modal')" class="w-8 h-8 rounded-full bg-babyBlueSoft flex items-center justify-center text-warmText font-bold">✕</button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="p-4 rounded-2xl bg-babyBlueSoft/60 border border-borderSky flex gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-babyBlueDeep text-white font-logoEn font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h4 class="font-maru font-bold text-sm text-warmText mb-1">新人シッターから相性の合う方を選択</h4>
+              <p class="text-xs text-warmSub leading-relaxed">デビューしたばかりのシッターは直近スケジュールに空きが多く、初回20%OFFでお得に顔合わせやシッティングをお試しいただけます。</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-babyPinkSoft/60 border border-borderDreamy flex gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-babyPinkDeep text-white font-logoEn font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h4 class="font-maru font-bold text-sm text-warmText mb-1">日時と時間を選んで予約リクエスト</h4>
+              <p class="text-xs text-warmSub leading-relaxed">空き状況から希望日と時間（2〜6時間）を選択。割引や交通費を含めた合計金額がその場で自動計算されます。</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-creamYellowSoft border border-[#EFE2B8] flex gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#D9B85B] text-white font-logoEn font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h4 class="font-maru font-bold text-sm text-warmText mb-1">シッター承認後、ご自宅で安心保育</h4>
+              <p class="text-xs text-warmSub leading-relaxed">全シッターが面談・本人確認・安全研修を修了しており、万が一に備えた損害賠償保険にも自動加入しています。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button onclick="closeModal('guide-modal')" class="px-8 py-2.5 rounded-full sky-pink-cta text-white text-xs sm:text-sm font-maru font-bold shadow-2xs">
+            新人シッター一覧を見る
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. シッター用ページ（デモ） ==================== -->
+  <div id="sitter-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-warmText/40 backdrop-blur-xs p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-[#FCF9FB] w-full max-w-2xl rounded-[28px] shadow-2xl border border-borderDreamy overflow-hidden animate-pop-in">
+        <div class="bg-white px-5 sm:px-6 py-4 border-b border-borderDreamy">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-maru font-bold text-lg text-warmText">シッター用ページ</h3>
+              <p class="text-[11px] text-warmSub mt-0.5">デモ表示です。シッターを切り替えて、承諾や空き登録を試せます。</p>
+            </div>
+            <button onclick="closeModal('sitter-modal')" class="w-9 h-9 rounded-full bg-babyBlueSoft hover:bg-babyPinkSoft flex items-center justify-center text-warmText font-bold shrink-0" aria-label="閉じる">✕</button>
+          </div>
+          <div class="mt-3 flex items-center gap-2">
+            <label for="sitter-select" class="text-[11px] font-bold text-warmSub shrink-0">表示するシッター</label>
+            <select id="sitter-select" onchange="changeSitterView(this.value)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-babyBlueSoft/40 border border-borderSky text-xs text-warmText focus:outline-none focus:border-babyBlue"></select>
+          </div>
+        </div>
+        <div id="sitter-tabs" class="flex bg-white border-b border-borderDreamy"></div>
+        <div id="sitter-modal-body" class="p-5 sm:p-6 max-h-[62vh] overflow-y-auto"></div>
+        <div class="px-5 sm:px-6 py-3 bg-white border-t border-borderDreamy text-right">
+          <button onclick="resetDemo()" class="text-[11px] text-warmSub underline underline-offset-4 hover:text-warmText">デモのデータをもとに戻す</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知エリア -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    // 1. 新人シッター6名のデータ（水色・ベビーピンク・クリームイエローのテーマと専用手描き風SVGポートレート付き）
+    const SITTERS = [
+      {
+        id: 's1',
+        name: '白石 琴葉（しらいし ことは）',
+        palette: 'blue',
+        hairColor: '#EBB6AC',
+        outfitColor: '#B5D4F1',
+        apronColor: '#FDF1B8',
+        area: '江戸川区・葛西エリア',
+        station: '葛西駅 徒歩5分',
+        debut: '2026年11月デビュー',
+        rating: 4.9,
+        discount20: true,
+        hourlyRate: 2200,
+        transitFee: 380,
+        qualifications: ['保育士', '幼稚園教諭', '研修修了'],
+        targetAges: ['0歳〜乳児', '1〜2歳', '3〜6歳幼児'],
+        specialTags: ['初回20%OFF', '送迎対応'],
+        bio: '認可保育園で4年間0〜2歳児クラスを担当。優しい手遊び歌や絵本の読み聞かせ、保育園・習い事のお迎えも丁寧に対応します。',
+        staffComment: '穏やかで包み込むような優しい話し方が魅力です。乳児の寝かしつけや離乳食サポートの実技研修でも非常に高い評価を得ています。',
+        playTags: ['絵本の読み聞かせ', '0歳児ケア', '保育園送迎', '手遊び歌'],
+        schedule: [
+          { date: '12/1(火)', mark: '○', slots: ['09:30〜13:30', '14:00〜18:00'] },
+          { date: '12/2(水)', mark: '○', slots: ['10:00〜15:00'] },
+          { date: '12/3(木)', mark: '△', slots: ['14:30〜18:30'] },
+          { date: '12/4(金)', mark: '○', slots: ['09:00〜14:00', '15:00〜19:00'] },
+          { date: '12/5(土)', mark: '○', slots: ['10:00〜16:00'] }
+        ]
+      },
+      {
+        id: 's2',
+        name: '桜井 乃愛（さくらい のあ）',
+        palette: 'pink',
+        hairColor: '#DF9F97',
+        outfitColor: '#F7CAD4',
+        apronColor: '#FFFDFB',
+        area: '港区・中央区エリア',
+        station: '白金高輪駅 徒歩4分',
+        debut: '2026年11月デビュー',
+        rating: 5.0,
+        discount20: true,
+        hourlyRate: 2700,
+        transitFee: 360,
+        qualifications: ['看護師', '保育士', '研修修了'],
+        targetAges: ['0歳〜乳児', '1〜2歳', '3〜6歳幼児'],
+        specialTags: ['初回20%OFF', '病児・病後児対応'],
+        bio: '小児科クリニック勤務経験あり。新生児・乳児の体調変化への気づきや、病後児のおだやかな室内保育も安心してお任せください。',
+        staffComment: '看護師と保育士のダブルライセンス保有。丁寧なヒアリングと落ち着いた判断力で、初めてシッターを頼まれるご家庭にも心強い存在です。',
+        playTags: ['新生児・0歳児', '病後児ケア', '沐浴サポート', '室内あそび'],
+        schedule: [
+          { date: '12/1(火)', mark: '△', slots: ['13:00〜17:00'] },
+          { date: '12/2(水)', mark: '○', slots: ['09:00〜13:00', '14:00〜18:00'] },
+          { date: '12/3(木)', mark: '○', slots: ['10:00〜15:00'] },
+          { date: '12/4(金)', mark: '×', slots: [] },
+          { date: '12/5(土)', mark: '○', slots: ['09:30〜14:30'] }
+        ]
+      },
+      {
+        id: 's3',
+        name: '日向 陽葵（ひなた ひまり）',
+        palette: 'yellow',
+        hairColor: '#E5B08E',
+        outfitColor: '#FDF1B8',
+        apronColor: '#B5D4F1',
+        area: '世田谷・目黒エリア',
+        station: '二子玉川駅 徒歩6分',
+        debut: '2026年11月デビュー',
+        rating: 4.8,
+        discount20: true,
+        hourlyRate: 2250,
+        transitFee: 420,
+        qualifications: ['幼稚園教諭', '研修修了'],
+        targetAges: ['1〜2歳', '3〜6歳幼児', '小学生'],
+        specialTags: ['初回20%OFF', '送迎対応'],
+        bio: '季節の折り紙や工作、お絵かきが大好き！幼稚園・保育園や習い事の送迎からご自宅での楽しい遊びまで笑顔でサポートします。',
+        staffComment: '明るく丁寧なコミュニケーションで、お子さまの緊張をすぐにほぐすのが上手です。工作アイデアが豊富でお子さまが夢中になります。',
+        playTags: ['工作・折り紙', '習い事送迎', '公園外あそび', '知育遊び'],
+        schedule: [
+          { date: '12/1(火)', mark: '○', slots: ['10:00〜14:00', '15:00〜19:00'] },
+          { date: '12/2(水)', mark: '○', slots: ['14:00〜19:00'] },
+          { date: '12/3(木)', mark: '○', slots: ['09:30〜13:30', '15:00〜19:00'] },
+          { date: '12/4(金)', mark: '△', slots: ['15:30〜19:30'] },
+          { date: '12/5(土)', mark: '○', slots: ['10:00〜16:00'] }
+        ]
+      },
+      {
+        id: 's4',
+        name: '森本 雫（もりもと しずく）',
+        palette: 'blue',
+        hairColor: '#C8A59C',
+        outfitColor: '#B5D4F1',
+        apronColor: '#F7CAD4',
+        area: '世田谷・目黒エリア',
+        station: '自由が丘駅 徒歩5分',
+        debut: '2026年10月デビュー',
+        rating: 4.9,
+        discount20: false,
+        hourlyRate: 2350,
+        transitFee: 380,
+        qualifications: ['子育て経験あり', '保育士', '研修修了'],
+        targetAges: ['0歳〜乳児', '1〜2歳', '3〜6歳幼児', '小学生'],
+        specialTags: ['送迎対応'],
+        bio: '2児の子育て経験を活かし、ご兄弟の同時保育や宿題見守り、夕方の送迎からお食事サポートまで柔軟に対応いたします。',
+        staffComment: '包容力があり、保護者様のお気持ちに寄り添う温かい姿勢が印象的です。ご兄弟同時のお預かりや送迎付き保育にもおすすめです。',
+        playTags: ['兄弟同時保育', '送迎対応', '宿題見守り', '食事補助'],
+        schedule: [
+          { date: '12/1(火)', mark: '○', slots: ['09:00〜14:00'] },
+          { date: '12/2(水)', mark: '△', slots: ['15:00〜19:00'] },
+          { date: '12/3(木)', mark: '○', slots: ['09:30〜14:30', '15:00〜19:00'] },
+          { date: '12/4(金)', mark: '○', slots: ['10:00〜15:00'] },
+          { date: '12/5(土)', mark: '△', slots: ['13:00〜17:00'] }
+        ]
+      },
+      {
+        id: 's5',
+        name: '月島 結菜（つきしま ゆいな）',
+        palette: 'pink',
+        hairColor: '#EBB6AC',
+        outfitColor: '#F7CAD4',
+        apronColor: '#FDF1B8',
+        area: '江戸川区・葛西エリア',
+        station: '西葛西駅 徒歩4分',
+        debut: '2026年11月デビュー',
+        rating: 4.9,
+        discount20: true,
+        hourlyRate: 2100,
+        transitFee: 340,
+        qualifications: ['保育士', '研修修了'],
+        targetAges: ['0歳〜乳児', '1〜2歳', '3〜6歳幼児'],
+        specialTags: ['初回20%OFF', '送迎対応'],
+        bio: '0〜1歳児クラスの担任経験あり。お子さまの小さな変化を見逃さず、丁寧な保育レポートで安心をお届けします。',
+        staffComment: '安全確認と細やかな気配りが徹底している誠実なシッターです。江戸川区・東西線沿線エリアでのご依頼に大変頼りになります。',
+        playTags: ['0〜1歳児保育', '丁寧なレポート', 'お散歩', '寝かしつけ'],
+        schedule: [
+          { date: '12/1(火)', mark: '○', slots: ['09:30〜13:30', '14:30〜18:30'] },
+          { date: '12/2(水)', mark: '○', slots: ['09:30〜14:30'] },
+          { date: '12/3(木)', mark: '○', slots: ['10:00〜16:00'] },
+          { date: '12/4(金)', mark: '○', slots: ['09:30〜13:30', '14:30〜18:30'] },
+          { date: '12/5(土)', mark: '×', slots: [] }
+        ]
+      },
+      {
+        id: 's6',
+        name: '花村 美桜（はなむら みお）',
+        palette: 'yellow',
+        hairColor: '#DF9F97',
+        outfitColor: '#B5D4F1',
+        apronColor: '#FDF1B8',
+        area: 'オンライン事前面談',
+        station: '都内全域・オンライン事前顔合わせ対応',
+        debut: '2026年11月デビュー',
+        rating: 4.8,
+        discount20: true,
+        hourlyRate: 2300,
+        transitFee: 400,
+        qualifications: ['幼稚園教諭', '子育て経験あり', '研修修了'],
+        targetAges: ['1〜2歳', '3〜6歳幼児', '小学生'],
+        specialTags: ['初回20%OFF', '病児・病後児対応'],
+        bio: 'まずはオンラインでの事前面談からお気軽にどうぞ！お子さまの好きな遊びに合わせてオーダーメイドの保育時間を過ごします。',
+        staffComment: '事前のオンライン顔合わせでも笑顔が素敵で安心感があると評判です。保護者様のご要望を丁寧に汲み取ってくれます。',
+        playTags: ['オンライン面談可', 'リトミック・歌', '病後児ゆったり保育', '工作'],
+        schedule: [
+          { date: '12/1(火)', mark: '△', slots: ['14:00〜18:00'] },
+          { date: '12/2(水)', mark: '○', slots: ['09:30〜13:30', '14:30〜18:30'] },
+          { date: '12/3(木)', mark: '△', slots: ['15:00〜19:00'] },
+          { date: '12/4(金)', mark: '○', slots: ['09:30〜14:30'] },
+          { date: '12/5(土)', mark: '○', slots: ['10:00〜15:00'] }
+        ]
+      }
+    ];
+
+    const PALETTES = {
+      blue: {
+        bgGrad: 'linear-gradient(180deg, #E8F3FC 0%, #FFFFFF 90%)',
+        border: '#D8E6F2',
+        pillBg: '#EBF4FC',
+        accent: '#84B5E0',
+        cloudFill: '#FDF1B8'
+      },
+      pink: {
+        bgGrad: 'linear-gradient(180deg, #FCEBEF 0%, #FFFFFF 90%)',
+        border: '#EADCE4',
+        pillBg: '#FDF0F3',
+        accent: '#E89CAB',
+        cloudFill: '#EBF4FC'
+      },
+      yellow: {
+        bgGrad: 'linear-gradient(180deg, #FFF9DF 0%, #FFFFFF 90%)',
+        border: '#EFE2B8',
+        pillBg: '#FFFBEB',
+        accent: '#D9B85B',
+        cloudFill: '#FCEBEF'
+      }
+    };
+
+    // 2. アプリ状態
+    let appState = {
+      favorites: ['s1'],
+      activeSpecialTag: null,
+      user: null,
+      authRole: 'parent',
+      bookings: [
+        {
+          id: 'LN-20261130',
+          sitterId: 's5',
+          sitterName: '月島 結菜',
+          date: '12/3(木)',
+          timeSlot: '10:00〜16:00',
+          hours: 3,
+          childInfo: '0歳（7ヶ月）・1名',
+          totalAmount: 5380,
+          memo: '',
+          state: 'pending',
+          status: 'リクエスト送信済み / 仮予約'
+        }
+      ],
+      selectedSitter: null,
+      selectedDayIdx: 0,
+      selectedSlot: '',
+      selectedHours: 3,
+      bookingSubmitted: false
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDemo();
+      applyFilters();
+      updateCounters();
+      renderMyPageBookings();
+    });
+
+    // 3. リファレンス画像風の手描きフラットSVGポートレート生成
+    function renderSitterIllustration(sitter, sizeClass = 'w-28 h-28') {
+      const p = PALETTES[sitter.palette] || PALETTES.blue;
+      return `
+        <div class="relative ${sizeClass} mx-auto flex items-center justify-center select-none">
+          <svg viewBox="0 0 130 130" class="w-full h-full drop-shadow-2xs" fill="none">
+            <!-- 背景サークル＆もくもく雲 -->
+            <circle cx="65" cy="65" r="56" fill="#FFFFFF" stroke="${p.border}" stroke-width="2.5"/>
+            <path d="M26 102C18 102 14 95 17 87C15 79 22 72 30 73C35 64 48 63 55 70C64 62 78 64 83 73C92 71 101 77 100 86C108 87 113 95 109 102C105 107 95 107 86 106C68 108 42 106 26 102Z" fill="${p.cloudFill}" opacity="0.85"/>
+            <!-- キラキラ星 -->
+            <path d="M26 32L28 37L33 39L28 41L26 46L24 41L19 39L24 37Z" fill="#FFF2A6"/>
+            <path d="M104 28L105.5 32L109.5 33.5L105.5 35L104 39L102.5 35L98.5 33.5L102.5 32Z" fill="#A7CBEB"/>
+
+            <!-- シッター後ろ髪 -->
+            <path d="M38 56C35 35 50 20 65 20C80 20 95 35 92 56C94 68 88 76 78 76L52 76C42 76 36 68 38 56Z" fill="${sitter.hairColor}" stroke="#7C7270" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- トップス＆エプロン -->
+            <path d="M44 74C36 80 34 94 38 105L92 105C96 94 94 80 86 74Z" fill="${sitter.outfitColor}" stroke="#7C7270" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M51 74L79 74L84 105L46 105L51 74Z" fill="${sitter.apronColor}" stroke="#7C7270" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- お顔 -->
+            <path d="M47 48C47 60 55 69 65 69C75 69 83 60 83 48C83 37 75 30 65 30C55 30 47 37 47 48Z" fill="#FFFDFB" stroke="#7C7270" stroke-width="1.8"/>
+            <!-- 前髪 -->
+            <path d="M47 48C52 46 56 42 60 38C64 43 73 46 83 47C82 34 74 28 65 28C54 28 47 36 47 48Z" fill="${sitter.hairColor}" stroke="#7C7270" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- にっこり目・ほっぺ・笑顔 -->
+            <path d="M54 50C55.5 52 58.5 52 60 50" stroke="#7C7270" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M70 50C71.5 52 74.5 52 76 50" stroke="#7C7270" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="52" cy="55" rx="3" ry="1.8" fill="#F6C3CE"/>
+            <ellipse cx="78" cy="55" rx="3" ry="1.8" fill="#F6C3CE"/>
+            <path d="M62.5 58C64 59.5 66 59.5 67.5 58" stroke="#7C7270" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    // 4. リアルタイム検索・絞り込み・並び替え
+    function applyFilters() {
+      const keyword = document.getElementById('filter-keyword').value.trim().toLowerCase();
+      const area = document.getElementById('filter-area').value;
+      const qual = document.getElementById('filter-qual').value;
+      const age = document.getElementById('filter-age').value;
+      const sort = document.getElementById('sort-select').value;
+
+      let list = SITTERS.filter(s => {
+        if (keyword) {
+          const haystack = `${s.name} ${s.area} ${s.station} ${s.bio} ${s.playTags.join(' ')} ${s.qualifications.join(' ')}`.toLowerCase();
+          if (!haystack.includes(keyword)) return false;
+        }
+        if (area !== 'all' && s.area !== area) return false;
+        if (qual !== 'all' && !s.qualifications.includes(qual)) return false;
+        if (age !== 'all' && !s.targetAges.includes(age)) return false;
+
+        if (appState.activeSpecialTag) {
+          if (appState.activeSpecialTag === 'お気に入り') {
+            if (!appState.favorites.includes(s.id)) return false;
+          } else if (!s.specialTags.includes(appState.activeSpecialTag)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      if (sort === 'price') {
+        list.sort((a, b) => {
+          const pA = a.discount20 ? Math.round(a.hourlyRate * 0.8) : a.hourlyRate;
+          const pB = b.discount20 ? Math.round(b.hourlyRate * 0.8) : b.hourlyRate;
+          return pA - pB;
+        });
+      } else if (sort === 'recommend') {
+        list.sort((a, b) => b.rating - a.rating);
+      } else {
+        list.sort((a, b) => b.debut.localeCompare(a.debut));
+      }
+
+      renderSitterCards(list);
+    }
+
+    function toggleSpecialTag(tag) {
+      appState.activeSpecialTag = (appState.activeSpecialTag === tag) ? null : tag;
+      document.querySelectorAll('.special-pill').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-babyBlueDeep', 'bg-babyPink', 'text-white');
+      });
+      const headerFavBtn = document.getElementById('header-fav-btn');
+      headerFavBtn.classList.remove('ring-2', 'ring-babyPinkDeep');
+
+      if (appState.activeSpecialTag) {
+        const el = document.getElementById(`pill-${tag}`);
+        if (el) {
+          el.classList.add('ring-2', 'ring-babyBlueDeep');
+        }
+        if (tag === 'お気に入り') {
+          headerFavBtn.classList.add('ring-2', 'ring-babyPinkDeep');
+        }
+      }
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('filter-keyword').value = '';
+      document.getElementById('filter-area').value = 'all';
+      document.getElementById('filter-qual').value = 'all';
+      document.getElementById('filter-age').value = 'all';
+      document.getElementById('sort-select').value = 'newest';
+      appState.activeSpecialTag = null;
+
+      document.querySelectorAll('.special-pill').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-babyBlueDeep');
+      });
+      document.getElementById('header-fav-btn').classList.remove('ring-2', 'ring-babyPinkDeep');
+      applyFilters();
+    }
+
+    // 5. シッターカード一覧レンダリング
+    function renderSitterCards(list) {
+      const grid = document.getElementById('sitter-grid');
+      const empty = document.getElementById('empty-result');
+      document.getElementById('sitter-count').textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(s => {
+        const p = PALETTES[s.palette] || PALETTES.blue;
+        const isFav = appState.favorites.includes(s.id);
+        const discountedRate = s.discount20 ? Math.round(s.hourlyRate * 0.8) : s.hourlyRate;
+
+        return `
+          <article class="bg-white rounded-[26px] border shadow-card hover:shadow-dreamy transition-all duration-300 flex flex-col justify-between overflow-hidden group" style="border-color: ${p.border};">
+            <!-- 上部：パステルグラデーション＆手描き風イラストポートレート -->
+            <div class="pt-4 pb-3 px-5 relative" style="background: ${p.bgGrad};">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-logoEn font-bold text-white tracking-wider shadow-2xs" style="background-color: ${p.accent};">
+                    NEW
+                  </span>
+                  <span class="text-xs font-bold text-warmText">${s.debut}</span>
+                  <span class="text-[11px] font-bold text-[#D9B85B]">★ ${s.rating.toFixed(1)}</span>
+                </div>
+                <button onclick="toggleFavorite('${s.id}', event)" class="w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-borderDreamy flex items-center justify-center shadow-2xs transition-transform active:scale-90" aria-label="お気に入り">
+                  <span class="text-base ${isFav ? 'text-babyPinkDeep' : 'text-taupeGray/50'}">${isFav ? '♥' : '♡'}</span>
+                </button>
+              </div>
+
+              ${renderSitterIllustration(s, 'w-28 h-28')}
+
+              <div class="text-center mt-2">
+                <h3 class="font-maru font-bold text-lg text-warmText group-hover:opacity-80 transition-opacity">
+                  ${s.name}
+                </h3>
+                <p class="text-xs text-warmSub mt-0.5">📍 ${s.area}（${s.station}）</p>
+              </div>
+            </div>
+
+            <!-- 中央：資格・初回20%OFF・自己紹介・空き状況 -->
+            <div class="px-5 py-3 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap justify-center gap-1.5 mb-3">
+                  ${s.discount20 ? `
+                    <span class="px-2.5 py-0.5 rounded-full bg-babyPinkSoft text-babyPinkDeep border border-babyPink/60 text-[11px] font-bold">
+                      🎀 初回20%OFF
+                    </span>
+                  ` : ''}
+                  ${s.qualifications.map(q => `
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-warmText border" style="background-color: ${p.pillBg}; border-color: ${p.border};">
+                      ✓ ${q}
+                    </span>
+                  `).join('')}
+                </div>
+
+                <p class="text-xs text-warmText leading-relaxed bg-[#FCF9FB] p-3 rounded-2xl border border-borderDreamy/70 mb-3">
+                  ${s.bio}
+                </p>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-warmSub mb-1.5">
+                  <span>直近の空き状況</span>
+                  <span>○ 空きあり / △ 残りわずか</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 text-center">
+                  ${s.schedule.map(day => {
+                    const markStyle = day.mark === '○'
+                      ? 'bg-babyBlueSoft/50 text-babyBlueDeep font-bold border-borderSky'
+                      : (day.mark === '△' ? 'bg-creamYellowSoft text-[#C9A84E] font-bold border-[#EFE2B8]' : 'bg-gray-50 text-taupeGray/40 border-gray-100');
+                    return `
+                      <div class="py-1.5 rounded-xl border ${markStyle}">
+                        <div class="text-[10px] text-warmSub">${day.date.split('(')[0]}</div>
+                        <div class="text-xs mt-0.5">${day.mark}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- 下部：料金＆詳細・予約ボタン -->
+            <div class="px-5 pb-5 pt-3 border-t border-borderDreamy/70 flex items-center justify-between gap-2 bg-[#FCF9FB]">
+              <div>
+                <div class="flex items-baseline gap-1.5">
+                  ${s.discount20 ? `
+                    <span class="text-[11px] line-through text-taupeGray">¥${s.hourlyRate.toLocaleString()}</span>
+                    <span class="font-logoEn font-bold text-2xl text-warmText">¥${discountedRate.toLocaleString()}</span>
+                  ` : `
+                    <span class="font-logoEn font-bold text-2xl text-warmText">¥${s.hourlyRate.toLocaleString()}</span>
+                  `}
+                  <span class="text-[11px] text-warmSub">/ 1時間</span>
+                </div>
+                <span class="text-[10px] text-warmSub block">交通費目安 ¥${s.transitFee}</span>
+              </div>
+
+              <button onclick="openSitterModal('${s.id}')" class="px-4 py-2.5 rounded-full sky-pink-cta text-white text-xs font-maru font-bold shadow-2xs transition-all">
+                詳細・予約する
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      const idx = appState.favorites.indexOf(id);
+      if (idx > -1) {
+        appState.favorites.splice(idx, 1);
+        showToast('お気に入りから解除しました');
+      } else {
+        appState.favorites.push(id);
+        showToast('お気に入りに追加しました ♥');
+      }
+      updateCounters();
+      applyFilters();
+    }
+
+    function updateCounters() {
+      document.getElementById('header-fav-count').textContent = appState.favorites.length;
+      document.getElementById('nav-booking-count').textContent = appState.bookings.length;
+      document.getElementById('sp-booking-count').textContent = appState.bookings.length;
+    }
+
+    // 6. シッター詳細＆予約モーダル
+    function openSitterModal(id) {
+      const sitter = SITTERS.find(s => s.id === id);
+      if (!sitter) return;
+
+      appState.selectedSitter = sitter;
+      const firstOpen = sitter.schedule.findIndex(d => d.slots.length > 0);
+      appState.selectedDayIdx = firstOpen >= 0 ? firstOpen : 0;
+      appState.selectedSlot = sitter.schedule[appState.selectedDayIdx].slots[0] || '';
+      appState.selectedHours = 3;
+      appState.bookingSubmitted = false;
+
+      document.getElementById('detail-modal-header').textContent = `${sitter.name} の詳細・予約`;
+      renderSitterModalBody();
+      openModal('detail-modal');
+    }
+
+    function changeBookingDay(idx) {
+      appState.selectedDayIdx = idx;
+      const day = appState.selectedSitter.schedule[idx];
+      appState.selectedSlot = day.slots[0] || '';
+      renderSitterModalBody();
+    }
+
+    function changeBookingSlot(slot) {
+      appState.selectedSlot = slot;
+      renderSitterModalBody();
+    }
+
+    function changeBookingHours(val) {
+      appState.selectedHours = Number(val);
+      renderSitterModalBody();
+    }
+
+    function renderSitterModalBody() {
+      const s = appState.selectedSitter;
+      const p = PALETTES[s.palette] || PALETTES.blue;
+      const container = document.getElementById('detail-modal-content');
+
+      // 予約完了画面
+      if (appState.bookingSubmitted) {
+        const latest = appState.bookings[0];
+        container.innerHTML = `
+          <div class="py-8 px-4 text-center max-w-lg mx-auto animate-pop-in">
+            <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl sky-pink-gradient border-2 border-white shadow-card">
+              ☁️
+            </div>
+            <span class="font-logoEn font-bold text-xl sticker-text-sm block">
+              <span class="text-[#F4B8C4]">T</span><span class="text-[#A7CBEB]">h</span><span class="text-[#A89F9E]">a</span><span class="text-[#F4B8C4]">n</span><span class="text-[#A7CBEB]">k</span>
+              <span class="ml-1 text-[#F4B8C4]">Y</span><span class="text-[#A7CBEB]">o</span><span class="text-[#A89F9E]">u</span><span class="text-[#F4B8C4]">!</span>
+            </span>
+            <h4 class="font-maru font-bold text-2xl text-warmText mt-1 mb-3">
+              予約リクエストを送信しました
+            </h4>
+            <p class="text-xs sm:text-sm text-warmSub leading-relaxed mb-6">
+              ${latest.sitterName}シッターへ予約リクエストをお送りしました。承認が完了次第、マイページおよびメールでお知らせいたします。
+            </p>
+
+            <div class="bg-white rounded-2xl p-5 border border-borderDreamy text-left space-y-2 text-xs mb-6 shadow-2xs">
+              <div class="flex justify-between">
+                <span class="text-warmSub">予約番号</span>
+                <span class="font-bold text-warmText">${latest.id}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-warmSub">担当シッター</span>
+                <span class="font-bold text-warmText">${latest.sitterName}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-warmSub">ご希望日時</span>
+                <span class="font-bold text-warmText">${latest.date} ${latest.timeSlot}（${latest.hours}時間）</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-warmSub">お子さま</span>
+                <span class="font-bold text-warmText">${latest.childInfo}</span>
+              </div>
+              <div class="pt-2 border-t border-borderDreamy flex justify-between items-baseline">
+                <span class="font-bold text-warmText">お支払い予定合計</span>
+                <span class="font-logoEn font-bold text-xl text-warmText">¥${latest.totalAmount.toLocaleString()}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+              <button onclick="closeModal('detail-modal'); openModal('mypage-modal');" class="px-6 py-3 rounded-full sky-pink-cta text-white text-xs sm:text-sm font-maru font-bold shadow-2xs">
+                マイページで予約履歴を見る
+              </button>
+              <button onclick="closeModal('detail-modal')" class="px-6 py-3 rounded-full bg-white border border-borderDreamy text-warmText text-xs sm:text-sm font-bold hover:bg-babyBlueSoft transition-colors">
+                シッター一覧へ戻る
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const hours = appState.selectedHours;
+      const baseFee = s.hourlyRate * hours;
+      const discountFee = s.discount20 ? Math.round(baseFee * 0.2) : 0;
+      const totalFee = baseFee - discountFee + s.transitFee;
+      const selectedDay = s.schedule[appState.selectedDayIdx];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 左側：プロフィール＆事務局推薦コメント -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white rounded-3xl p-5 border border-borderDreamy flex flex-col sm:flex-row items-center gap-5">
+              <div class="shrink-0">
+                ${renderSitterIllustration(s, 'w-28 h-28')}
+              </div>
+              <div class="text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-logoEn font-bold text-white" style="background-color: ${p.accent};">NEW</span>
+                  <span class="text-xs font-bold text-warmText">${s.debut}</span>
+                  <span class="text-xs font-bold text-[#D9B85B]">★ ${s.rating.toFixed(1)}</span>
+                </div>
+                <h4 class="font-maru font-bold text-xl text-warmText">${s.name}</h4>
+                <p class="text-xs text-warmSub mt-1">📍 ${s.area}（${s.station}）</p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 mt-3">
+                  ${s.qualifications.map(q => `
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-warmText border" style="background-color: ${p.pillBg}; border-color: ${p.border};">
+                      ✓ ${q}確認済み
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- 事務局・面談担当者コメント -->
+            <div class="rounded-2xl p-4 border border-borderSky bg-babyBlueSoft/60">
+              <p class="text-xs font-maru font-bold text-warmText mb-1 flex items-center gap-1.5">
+                <span class="text-babyBlueDeep">☁️</span> 事務局・面談担当者からの推薦コメント
+              </p>
+              <p class="text-xs sm:text-sm text-warmText leading-relaxed">
+                ${s.staffComment}
+              </p>
+            </div>
+
+            <!-- 自己紹介・得意な遊び -->
+            <div class="bg-white rounded-2xl p-5 border border-borderDreamy space-y-4">
+              <div>
+                <h5 class="text-xs font-bold text-warmSub mb-1.5">自己紹介メッセージ</h5>
+                <p class="text-xs sm:text-sm text-warmText leading-relaxed">${s.bio}</p>
+              </div>
+
+              <div>
+                <h5 class="text-xs font-bold text-warmSub mb-2">得意な保育・あそび</h5>
+                <div class="flex flex-wrap gap-1.5">
+                  ${s.playTags.map(tag => `
+                    <span class="px-3 py-1 rounded-full bg-babyPinkSoft text-warmText font-bold text-xs">#${tag}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-borderDreamy grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span class="text-warmSub block mb-0.5">対象年齢</span>
+                  <span class="font-bold text-warmText">${s.targetAges.join(' / ')}</span>
+                </div>
+                <div>
+                  <span class="text-warmSub block mb-0.5">交通費目安</span>
+                  <span class="font-bold text-warmText">往復 ¥${s.transitFee}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：予約リクエストフォーム -->
+          <div class="lg:col-span-5">
+            <form onsubmit="handleBookingSubmit(event)" class="bg-white rounded-3xl p-5 border border-borderDreamy shadow-card space-y-4">
+              <h4 class="font-maru font-bold text-base text-warmText border-b border-borderDreamy pb-2.5 flex items-center gap-1.5">
+                <span class="text-babyPinkDeep">♥</span> 日時を選んで予約リクエスト
+              </h4>
+
+              <div>
+                <label class="block text-xs font-bold text-warmText mb-2">1. ご希望日を選択</label>
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${s.schedule.map((d, idx) => {
+                    const active = idx === appState.selectedDayIdx;
+                    const disabled = d.slots.length === 0;
+                    return `
+                      <button type="button" ${disabled ? 'disabled' : ''} onclick="changeBookingDay(${idx})"
+                        class="py-2 rounded-xl border text-center transition-all ${
+                          active ? 'sky-pink-cta text-white font-bold border-transparent shadow-2xs' :
+                          disabled ? 'bg-gray-50 text-taupeGray/40 border-gray-100 cursor-not-allowed' :
+                          'bg-[#FCF9FB] hover:bg-babyBlueSoft text-warmText border-borderDreamy'
+                        }">
+                        <div class="text-[10px]">${d.date.split('(')[0]}</div>
+                        <div class="text-xs mt-0.5">${d.mark}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-warmText mb-1.5">2. 空き時間帯（${selectedDay.date}）</label>
+                ${selectedDay.slots.length > 0 ? `
+                  <div class="space-y-1.5">
+                    ${selectedDay.slots.map(slot => `
+                      <button type="button" onclick="changeBookingSlot('${slot}')"
+                        class="w-full px-3.5 py-2 rounded-xl border text-xs text-left flex items-center justify-between transition-all ${
+                          appState.selectedSlot === slot ? 'font-bold text-warmText bg-babyBlueSoft border-babyBlue' : 'text-warmSub border-borderDreamy hover:text-warmText'
+                        }">
+                        <span>🕒 ${slot}</span>
+                        <span>${appState.selectedSlot === slot ? '● 選択中' : '選択'}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <p class="text-xs text-babyPinkDeep bg-babyPinkSoft p-3 rounded-xl">この日は空きがありません。別の日をお選びください。</p>
+                `}
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="booking-hours" class="text-xs font-bold text-warmText">3. ご利用時間（2〜6時間）</label>
+                  <span class="text-xs font-bold text-babyBlueDeep">${hours}時間</span>
+                </div>
+                <input id="booking-hours" type="range" min="2" max="6" step="1" value="${hours}" oninput="changeBookingHours(this.value)" class="w-full accent-[#84B5E0] cursor-pointer">
+              </div>
+
+              <div>
+                <label for="booking-child" class="block text-xs font-bold text-warmText mb-1">4. お子さまの年齢・人数</label>
+                <select id="booking-child" class="w-full px-3 py-2 rounded-xl bg-[#FCF9FB] border border-borderDreamy text-xs text-warmText focus:outline-none focus:border-babyBlue">
+                  <option value="0歳（7ヶ月）・1名">0歳（7ヶ月）・1名</option>
+                  <option value="1歳半・1名">1歳半・1名</option>
+                  <option value="3歳（年少）・1名">3歳（年少）・1名</option>
+                  <option value="4歳＆1歳・兄弟2名">4歳＆1歳・兄弟2名</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="booking-msg" class="block text-xs font-bold text-warmText mb-1">シッターへのメモ・ご要望（任意）</label>
+                <textarea id="booking-msg" rows="2" placeholder="例：絵本や手遊び歌が好きです。よろしくお願いします。" class="w-full px-3 py-2 rounded-xl bg-[#FCF9FB] border border-borderDreamy text-xs text-warmText focus:outline-none focus:border-babyBlue"></textarea>
+              </div>
+
+              <!-- ライブ料金計算 -->
+              <div class="rounded-2xl p-3.5 border border-borderSky bg-babyBlueSoft/35 space-y-1.5 text-xs">
+                <div class="flex justify-between text-warmSub">
+                  <span>基本保育料（¥${s.hourlyRate.toLocaleString()} × ${hours}時間）</span>
+                  <span>¥${baseFee.toLocaleString()}</span>
+                </div>
+                ${s.discount20 ? `
+                  <div class="flex justify-between text-babyPinkDeep font-bold">
+                    <span>🎀 新人デビュー初回20%OFF</span>
+                    <span>-¥${discountFee.toLocaleString()}</span>
+                  </div>
+                ` : ''}
+                <div class="flex justify-between text-warmSub">
+                  <span>交通費</span>
+                  <span>¥${s.transitFee.toLocaleString()}</span>
+                </div>
+                <div class="pt-2 border-t border-borderSky flex justify-between items-baseline">
+                  <span class="font-bold text-warmText">合計金額（税込）</span>
+                  <span class="font-logoEn font-bold text-xl text-warmText">¥${totalFee.toLocaleString()}</span>
+                </div>
+              </div>
+
+              <button type="submit" ${!appState.selectedSlot ? 'disabled' : ''} class="w-full py-3.5 rounded-full sky-pink-cta text-white font-maru font-bold text-xs sm:text-sm shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                この内容で予約リクエストを送る
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const s = appState.selectedSitter;
+      if (!s || !appState.selectedSlot) return;
+
+      const day = s.schedule[appState.selectedDayIdx];
+      const hours = appState.selectedHours;
+      const baseFee = s.hourlyRate * hours;
+      const discountFee = s.discount20 ? Math.round(baseFee * 0.2) : 0;
+      const totalAmount = baseFee - discountFee + s.transitFee;
+      const childInfo = document.getElementById('booking-child').value;
+
+      const newBooking = {
+        id: 'LN-' + Math.floor(10000000 + Math.random() * 90000000),
+        sitterId: s.id,
+        sitterName: s.name.split('（')[0],
+        date: day.date,
+        timeSlot: appState.selectedSlot,
+        hours: hours,
+        childInfo: childInfo,
+        totalAmount: totalAmount,
+        memo: (document.getElementById('booking-msg').value || '').trim(),
+        state: 'pending',
+        status: 'リクエスト送信済み / 仮予約'
+      };
+
+      appState.bookings.unshift(newBooking);
+      appState.sitterView.sitterId = s.id;
+      saveDemo();
+      appState.bookingSubmitted = true;
+      updateCounters();
+      renderMyPageBookings();
+      renderSitterModalBody();
+      showToast('予約リクエストを送信しました ♥');
+    }
+
+    // 7. 会員登録・ログインモーダル
+    function openAuthModal(role = 'parent') {
+      switchAuthRole(role);
+      openModal('auth-modal');
+    }
+
+    function switchAuthRole(role) {
+      appState.authRole = role;
+      const btnParent = document.getElementById('role-btn-parent');
+      const btnSitter = document.getElementById('role-btn-sitter');
+      const fieldsParent = document.getElementById('auth-fields-parent');
+      const fieldsSitter = document.getElementById('auth-fields-sitter');
+      const note = document.getElementById('auth-role-note');
+      const submitLabel = document.getElementById('auth-submit-label');
+
+      if (role === 'parent') {
+        btnParent.className = 'py-2 rounded-xl text-xs sm:text-sm font-maru font-bold bg-white text-warmText shadow-2xs transition-all';
+        btnSitter.className = 'py-2 rounded-xl text-xs sm:text-sm font-maru font-bold text-warmSub hover:text-warmText transition-all';
+        fieldsParent.classList.remove('hidden');
+        fieldsSitter.classList.add('hidden');
+        note.innerHTML = '保護者アカウントを作成すると、デビュー記念の<strong class="text-babyPinkDeep font-bold">初回20%OFF特典</strong>や予約リクエスト・マイページ管理がご利用いただけます。';
+        submitLabel.textContent = '保護者としてログイン / 登録する';
+      } else {
+        btnSitter.className = 'py-2 rounded-xl text-xs sm:text-sm font-maru font-bold bg-white text-warmText shadow-2xs transition-all';
+        btnParent.className = 'py-2 rounded-xl text-xs sm:text-sm font-maru font-bold text-warmSub hover:text-warmText transition-all';
+        fieldsSitter.classList.remove('hidden');
+        fieldsParent.classList.add('hidden');
+        note.innerHTML = '保育士・看護師などの資格や子育て経験を活かして働きませんか？オンライン面談と安全研修のご案内をお送りします。';
+        submitLabel.textContent = 'シッターとして新規登録・応募する';
+      }
+    }
+
+    function submitAuthForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('auth-input-name').value.trim() || '星野 葵';
+      const email = document.getElementById('auth-input-email').value.trim();
+      const role = appState.authRole;
+
+      appState.user = { name, email, role };
+
+      const headerBtn = document.getElementById('header-auth-btn');
+      const headerLabel = document.getElementById('header-auth-label');
+      headerLabel.textContent = `${name} 様`;
+      headerBtn.className = 'px-3.5 py-2 sm:px-4 sm:py-2 rounded-full bg-babyBlueSoft border border-babyBlue text-warmText text-xs sm:text-sm font-maru font-bold transition-all';
+
+      document.getElementById('mypage-account-info').textContent =
+        role === 'parent' ? `${name} 様（保護者アカウント・ログイン中）` : `${name} 様（シッター登録仮受付済み）`;
+
+      closeModal('auth-modal');
+      showToast(role === 'parent' ? `${name}様としてログインしました ♥` : `${name}様のシッター登録を受け付けました`);
+    }
+
+    // 8. 予約の状態・保存（デモ用：この端末のブラウザに保存）
+    const BOOKING_STATES = {
+      pending:   { label: '返事待ち',       cls: 'bg-creamYellowSoft text-[#9A7B22] border-[#EFE2B8]' },
+      confirmed: { label: '予約確定',       cls: 'bg-babyBlueSoft text-babyBlueDeep border-borderSky' },
+      declined:  { label: '辞退されました', cls: 'bg-babyPinkSoft text-babyPinkDeep border-borderDreamy' },
+      done:      { label: 'ご利用完了',     cls: 'bg-gray-50 text-warmSub border-gray-200' }
+    };
+    function bookingState(bk) { return BOOKING_STATES[bk.state] ? bk.state : 'pending'; }
+    function esc(t) {
+      return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    const DEMO_KEY = 'luluna-demo-v1';
+    function saveDemo() {
+      try {
+        const schedules = {};
+        SITTERS.forEach(x => { schedules[x.id] = x.schedule; });
+        localStorage.setItem(DEMO_KEY, JSON.stringify({ bookings: appState.bookings, schedules: schedules }));
+      } catch (e) {}
+    }
+    function loadDemo() {
+      try {
+        const raw = localStorage.getItem(DEMO_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.bookings)) appState.bookings = data.bookings;
+        if (data.schedules) {
+          SITTERS.forEach(x => { if (Array.isArray(data.schedules[x.id])) x.schedule = data.schedules[x.id]; });
+        }
+      } catch (e) {}
+    }
+    function resetDemo() {
+      if (!confirm('予約リクエストと空き状況を、最初の状態に戻します。よろしいですか？')) return;
+      try { localStorage.removeItem(DEMO_KEY); } catch (e) {}
+      location.reload();
+    }
+
+    // 8-1. マイページ予約履歴・キャンセル
+    function renderMyPageBookings() {
+      const container = document.getElementById('mypage-bookings-container');
+      if (appState.bookings.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-borderDreamy">
+            <p class="text-sm text-warmSub">現在送信済みの予約リクエストはありません。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.bookings.map(bk => {
+        const key = bookingState(bk);
+        const st = BOOKING_STATES[key];
+        const closed = key === 'declined' || key === 'done';
+        const btnLabel = closed ? '履歴から消す' : (key === 'confirmed' ? '予約をキャンセル' : 'リクエストを取り消す');
+        const note = key === 'declined'
+          ? '<p class="text-[11px] text-babyPinkDeep bg-babyPinkSoft rounded-xl px-3 py-1.5 mt-1">別の日時やシッターで、もう一度リクエストしてみませんか？</p>'
+          : (key === 'confirmed' ? '<p class="text-[11px] text-babyBlueDeep bg-babyBlueSoft rounded-xl px-3 py-1.5 mt-1">シッターが承諾しました。当日をお楽しみに ♥</p>' : '');
+        return `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-borderDreamy shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-0.5 rounded-full text-[11px] font-bold border ${st.cls}">
+                ${st.label}
+              </span>
+              <span class="text-[11px] text-warmSub">予約ID: ${bk.id}</span>
+            </div>
+            <h4 class="font-maru font-bold text-base text-warmText pt-0.5">${esc(bk.sitterName)} シッター</h4>
+            <p class="text-xs text-warmSub">📅 ${bk.date} ${bk.timeSlot}（${bk.hours}時間）</p>
+            <p class="text-xs text-warmSub">👶 ${esc(bk.childInfo)}</p>
+            ${note}
+          </div>
+
+          <div class="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-borderDreamy gap-2">
+            <div class="sm:text-right">
+              <span class="text-[10px] text-warmSub block">合計金額（税込）</span>
+              <span class="font-logoEn font-bold text-xl text-warmText">¥${bk.totalAmount.toLocaleString()}</span>
+            </div>
+            <button onclick="cancelBooking('${bk.id}')" class="px-3 py-1.5 rounded-full border border-babyPink text-xs font-bold text-warmSub hover:bg-babyPinkSoft hover:text-warmText transition-colors">
+              ${btnLabel}
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function cancelBooking(bookingId) {
+      appState.bookings = appState.bookings.filter(b => b.id !== bookingId);
+      saveDemo();
+      updateCounters();
+      renderMyPageBookings();
+      if (!document.getElementById('sitter-modal').classList.contains('hidden')) renderSitterPage();
+      showToast('予約リクエストを取り消しました');
+    }
+
+    // 8-2. シッター用ページ（デモ）
+    appState.sitterView = { sitterId: null, tab: 'requests', dayIdx: 0, draft: null, newStart: '09:00', newEnd: '13:00', error: '' };
+
+    function currentSitter() {
+      return SITTERS.find(x => x.id === appState.sitterView.sitterId) || SITTERS[0];
+    }
+
+    function startAvailDraft() {
+      const v = appState.sitterView;
+      v.draft = JSON.parse(JSON.stringify(currentSitter().schedule));
+      v.dayIdx = 0;
+      v.error = '';
+    }
+
+    function openSitterPage(sitterId) {
+      const v = appState.sitterView;
+      if (sitterId) v.sitterId = sitterId;
+      if (!SITTERS.some(x => x.id === v.sitterId)) {
+        const waiting = appState.bookings.find(b => bookingState(b) === 'pending' && SITTERS.some(x => x.id === b.sitterId));
+        v.sitterId = waiting ? waiting.sitterId : SITTERS[0].id;
+      }
+      v.tab = 'requests';
+      startAvailDraft();
+      renderSitterPage();
+      openModal('sitter-modal');
+    }
+
+    function changeSitterView(id) {
+      const v = appState.sitterView;
+      v.sitterId = id;
+      v.tab = 'requests';
+      startAvailDraft();
+      renderSitterPage();
+    }
+
+    function switchSitterTab(tab) {
+      const v = appState.sitterView;
+      v.tab = tab;
+      v.error = '';
+      if (tab === 'availability') startAvailDraft();
+      renderSitterPage();
+    }
+
+    function sitterRequestCard(bk) {
+      const key = bookingState(bk);
+      const st = BOOKING_STATES[key];
+      let actions = '';
+      if (key === 'pending') {
+        actions = `
+          <div class="flex gap-2 mt-3">
+            <button onclick="respondBooking('${bk.id}', 'declined')" class="flex-1 py-2.5 rounded-full border border-borderDreamy text-xs sm:text-sm font-bold text-warmSub hover:bg-babyPinkSoft transition-colors">辞退する</button>
+            <button onclick="respondBooking('${bk.id}', 'confirmed')" class="flex-1 py-2.5 rounded-full sky-pink-cta text-white text-xs sm:text-sm font-maru font-bold shadow-2xs transition-all">承諾する</button>
+          </div>`;
+      } else if (key === 'confirmed') {
+        actions = `
+          <div class="mt-3">
+            <button onclick="completeBooking('${bk.id}')" class="w-full py-2.5 rounded-full border border-babyBlue text-xs sm:text-sm font-bold text-babyBlueDeep hover:bg-babyBlueSoft transition-colors">シッティング完了にする</button>
+          </div>`;
+      }
+      return `
+        <div class="bg-white rounded-3xl p-4 border border-borderDreamy shadow-card">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-maru font-bold text-sm text-warmText">${bk.date} ${bk.timeSlot}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${st.cls}">${st.label}</span>
+          </div>
+          <p class="text-xs text-warmSub mt-1.5 leading-relaxed">${bk.hours}時間　👶 ${esc(bk.childInfo)}<br>合計 ¥${bk.totalAmount.toLocaleString()}（交通費込）　予約ID: ${bk.id}</p>
+          ${bk.memo ? `<div class="bg-babyPinkSoft/70 rounded-xl px-3 py-2 text-xs text-warmText leading-relaxed mt-2">${esc(bk.memo)}</div>` : ''}
+          ${actions}
+        </div>`;
+    }
+
+    function markChipClass(mark) {
+      if (mark === '○') return 'bg-babyBlueSoft text-babyBlueDeep border-borderSky';
+      if (mark === '△') return 'bg-creamYellowSoft text-[#9A7B22] border-[#EFE2B8]';
+      return 'bg-gray-50 text-taupeGray border-gray-100';
+    }
+
+    function renderAvailability() {
+      const v = appState.sitterView;
+      const day = v.draft[v.dayIdx];
+      const chips = v.draft.map((d, i) => `
+        <button type="button" onclick="selectAvailDay(${i})" class="py-2 rounded-xl border text-center transition-all ${markChipClass(d.mark)} ${i === v.dayIdx ? 'ring-2 ring-babyBlue' : ''}">
+          <div class="text-[10px]">${d.date.split('(')[0]}</div>
+          <div class="text-sm font-bold mt-0.5">${d.mark}</div>
+        </button>`).join('');
+      const marks = [['○', '空きあり'], ['△', '残りわずか'], ['×', 'お休み']].map(m => `
+        <button type="button" onclick="setAvailMark('${m[0]}')" class="py-2 rounded-xl border text-xs font-bold transition-all ${day.mark === m[0] ? 'bg-babyBlueSoft border-babyBlue text-warmText' : 'border-borderDreamy text-warmSub hover:text-warmText'}">${m[0]} ${m[1]}</button>`).join('');
+      const slots = day.slots.length === 0
+        ? '<p class="text-xs text-taupeGray">この日は時間帯がありません。</p>'
+        : day.slots.map((t, i) => `
+          <div class="flex items-center justify-between bg-[#FCF9FB] border border-borderDreamy rounded-xl px-3 py-2 text-xs">
+            <span>🕒 ${t}</span>
+            <button type="button" onclick="removeAvailSlot(${i})" class="text-warmSub hover:text-babyPinkDeep font-bold" aria-label="この時間帯を削除">✕</button>
+          </div>`).join('');
+      const timeCls = 'flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#FCF9FB] border border-borderDreamy text-xs text-warmText focus:outline-none focus:border-babyBlue';
+      return `
+        <div class="bg-white rounded-3xl p-4 border border-borderDreamy shadow-card space-y-4">
+          <div>
+            <h4 class="font-maru font-bold text-sm text-warmText mb-2">1. 日にちを選ぶ</h4>
+            <div class="grid grid-cols-5 gap-1.5">${chips}</div>
+          </div>
+          <div>
+            <h4 class="font-maru font-bold text-sm text-warmText mb-2">2. ${day.date} の状態</h4>
+            <div class="grid grid-cols-3 gap-1.5">${marks}</div>
+          </div>
+          <div>
+            <h4 class="font-maru font-bold text-sm text-warmText mb-2">3. 時間帯</h4>
+            <div class="space-y-1.5">${slots}</div>
+            <div class="flex items-center gap-2 mt-2">
+              <input type="time" value="${v.newStart}" oninput="appState.sitterView.newStart = this.value" class="${timeCls}" aria-label="開始時間">
+              <span class="text-warmSub text-xs">〜</span>
+              <input type="time" value="${v.newEnd}" oninput="appState.sitterView.newEnd = this.value" class="${timeCls}" aria-label="終了時間">
+              <button type="button" onclick="addAvailSlot()" class="px-3 py-2 rounded-xl border border-babyBlue text-xs font-bold text-babyBlueDeep hover:bg-babyBlueSoft whitespace-nowrap">追加</button>
+            </div>
+          </div>
+          ${v.error ? `<p class="text-xs text-babyPinkDeep bg-babyPinkSoft rounded-xl px-3 py-2">${v.error}</p>` : ''}
+          <button type="button" onclick="saveAvailability()" class="w-full py-3 rounded-full sky-pink-cta text-white font-maru font-bold text-sm shadow-2xs transition-all">空き状況を保存する</button>
+        </div>`;
+    }
+
+    function renderSitterPage() {
+      const v = appState.sitterView;
+      const s = currentSitter();
+      const mine = appState.bookings.filter(b => b.sitterId === s.id);
+      const pending = mine.filter(b => bookingState(b) === 'pending');
+      const confirmed = mine.filter(b => bookingState(b) === 'confirmed');
+      const past = mine.filter(b => bookingState(b) === 'done' || bookingState(b) === 'declined');
+
+      document.getElementById('sitter-select').innerHTML = SITTERS.map(x =>
+        `<option value="${x.id}" ${x.id === s.id ? 'selected' : ''}>${x.name.split('（')[0]}</option>`).join('');
+
+      const tabs = [
+        ['requests', `リクエスト${pending.length ? '（' + pending.length + '）' : ''}`],
+        ['confirmed', `確定${confirmed.length ? '（' + confirmed.length + '）' : ''}`],
+        ['availability', '空き登録']
+      ];
+      document.getElementById('sitter-tabs').innerHTML = tabs.map(t => `
+        <button type="button" onclick="switchSitterTab('${t[0]}')" class="flex-1 py-3 text-xs sm:text-sm font-maru font-bold transition-colors ${v.tab === t[0] ? 'text-babyPinkDeep border-b-2 border-babyPink' : 'text-taupeGray hover:text-warmText'}">${t[1]}</button>`).join('');
+
+      const body = document.getElementById('sitter-modal-body');
+      if (v.tab === 'requests') {
+        body.innerHTML = pending.length
+          ? `<div class="space-y-3">${pending.map(sitterRequestCard).join('')}</div>`
+          : '<div class="bg-white rounded-2xl p-8 text-center border border-borderDreamy"><p class="text-sm text-warmSub leading-relaxed">新しいリクエストはありません。<br>保護者が予約リクエストを送ると、ここに届きます。</p></div>';
+      } else if (v.tab === 'confirmed') {
+        let html = confirmed.length
+          ? `<div class="space-y-3">${confirmed.map(sitterRequestCard).join('')}</div>`
+          : '<div class="bg-white rounded-2xl p-8 text-center border border-borderDreamy"><p class="text-sm text-warmSub">確定した予約はまだありません。</p></div>';
+        if (past.length) {
+          html += `<h4 class="font-maru font-bold text-xs text-warmSub mt-6 mb-2">これまでのやり取り</h4><div class="space-y-3">${past.map(sitterRequestCard).join('')}</div>`;
+        }
+        body.innerHTML = html;
+      } else {
+        body.innerHTML = renderAvailability();
+      }
+    }
+
+    function respondBooking(id, result) {
+      const bk = appState.bookings.find(b => b.id === id);
+      if (!bk) return;
+      bk.state = result;
+      bk.status = BOOKING_STATES[result].label;
+      saveDemo();
+      renderSitterPage();
+      renderMyPageBookings();
+      showToast(result === 'confirmed' ? '予約を承諾しました ♥' : 'リクエストを辞退しました');
+    }
+
+    function completeBooking(id) {
+      const bk = appState.bookings.find(b => b.id === id);
+      if (!bk) return;
+      bk.state = 'done';
+      bk.status = BOOKING_STATES.done.label;
+      saveDemo();
+      renderSitterPage();
+      renderMyPageBookings();
+      showToast('シッティングを完了にしました');
+    }
+
+    function selectAvailDay(i) {
+      appState.sitterView.dayIdx = i;
+      appState.sitterView.error = '';
+      renderSitterPage();
+    }
+
+    function setAvailMark(m) {
+      const v = appState.sitterView;
+      const day = v.draft[v.dayIdx];
+      day.mark = m;
+      if (m === '×') day.slots = [];
+      v.error = '';
+      renderSitterPage();
+    }
+
+    function addAvailSlot() {
+      const v = appState.sitterView;
+      const day = v.draft[v.dayIdx];
+      if (!v.newStart || !v.newEnd) {
+        v.error = '開始と終了の時間を入れてください。';
+      } else if (v.newEnd <= v.newStart) {
+        v.error = '終了時間は、開始時間より後にしてください。';
+      } else {
+        const label = v.newStart + '〜' + v.newEnd;
+        if (day.slots.includes(label)) {
+          v.error = '同じ時間帯がすでにあります。';
+        } else {
+          day.slots.push(label);
+          day.slots.sort();
+          if (day.mark === '×') day.mark = '○';
+          v.error = '';
+        }
+      }
+      renderSitterPage();
+    }
+
+    function removeAvailSlot(i) {
+      const v = appState.sitterView;
+      const day = v.draft[v.dayIdx];
+      day.slots.splice(i, 1);
+      if (day.slots.length === 0) day.mark = '×';
+      v.error = '';
+      renderSitterPage();
+    }
+
+    function saveAvailability() {
+      const v = appState.sitterView;
+      const bad = v.draft.find(d => d.mark !== '×' && d.slots.length === 0);
+      if (bad) {
+        v.error = `${bad.date} は時間帯を追加してください。お休みの日は「× お休み」を選びます。`;
+        renderSitterPage();
+        return;
+      }
+      currentSitter().schedule = JSON.parse(JSON.stringify(v.draft));
+      v.error = '';
+      saveDemo();
+      applyFilters();
+      renderSitterPage();
+      showToast('空き状況を保存しました ♥');
+    }
+
+    // 9. モーダル・トースト
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'bg-warmText text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 animate-pop-in';
+      el.innerHTML = `<span class="text-babyPink">♥</span><span>${msg}</span>`;
+      box.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
